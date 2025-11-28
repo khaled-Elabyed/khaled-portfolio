@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Khaled Elabyed</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="profile-image">
+                    <img src="1750726839629.png" alt="Profile" id="profile-img">
+                </div>
+                <h1 class="hero-title" id="hero-name"></h1>
+                <p class="hero-subtitle" id="hero-title"></p>
+                <p class="hero-bio" id="hero-bio"></p>
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn btn-primary">شوف أعمالي</a>
+                    <a href="#contact" class="btn btn-secondary">تواصل معايا</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bg-shape"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">الخدمات اللي بقدمها</h2>
+            <div class="services-grid" id="services-grid"></div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">أعمالي</h2>
+            <div class="portfolio-grid" id="portfolio-grid"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">عني</h2>
+            <div class="about-content">
+                <p class="about-text" id="about-text"></p>
+                <div class="skills-container" id="skills-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">تواصل معايا</h2>
+            <div class="contact-content">
+                <div class="contact-links" id="contact-links"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+<script>
+const configData = {
+    colors: {
+        primary: "#f4b400",
+        secondary: "#0d6efd"
+    },
+    name: "Khaled Elabyed",
+    title: "Fullstack / MERN Stack Developer",
+    bio: "مطور ويب متخصص في بناء تطبيقات MERN Stack احترافية مع خبرة قوية في الباك إند والفرونت إند.",
+
+    services: [
+        { icon: "fa-laptop-code", title: "تطوير مواقع كاملة MERN", desc: "بناء أنظمة قوية كاملة باستخدام MongoDB, Express, React, Node.js." },
+        { icon: "fa-code", title: "REST APIs", desc: "تصميم وبناء REST APIs احترافية مع حماية JWT وإدارة المستخدمين." },
+        { icon: "fa-layer-group", title: "Front-End Development", desc: "بناء واجهات تفاعلية باستخدام React وTailwind CSS." }
+    ],
+
+    skills: ["HTML", "CSS", "JavaScript", "React", "Node.js", "Express", "MongoDB", "JWT", "Git", "REST API", "Tailwind", "Redux"],
+
+    portfolio: [
+        {
+            image: "pixverse_t2i_ori_54d4ed2b-71a4-4ce0-908d-3670dd69417b.webp",
+            title: "Doctor Appointment System (MERN)",
+            desc: "نظام لحجز مواعيد الأطباء مع تسجيل دخول المستخدمين ولوحة تحكم.",
+            link: "https://github.com/khaled-Elabyed/DoctorAppointment"
+        },
+        {
+            image: "pixverse_t2i_ori_a1521a2c-1116-4fb8-bcae-5eec553fe379.webp",
+            title: "To‑Do List App (MERN)",
+            desc: "تطبيق مهام كامل يدعم CRUD.",
+            link: "https://github.com/khaled-Elabyed/Todo-App"
+        },
+        {
+            image: "pixverse_t2i_ori_9df7b629-2b57-4102-8fcf-22913011ab69.webp",
+            title: "Online Courses Platform (Front)",
+            desc: "منصة كورسات أونلاين – نسخة لايف.",
+            link: "https://coursera-smoky.vercel.app/"
+        },
+        {
+            image: "pixverse_t2i_ori_3be7ab5e-e7b4-4c06-a048-4e7b28bde612.webp",
+            title: "Amazon Clone (Front)",
+            desc: "نسخة واجهة أمامية من موقع أمازون.",
+            link: "https://amazon-clone-ten-phi-60.vercel.app/"
+        },
+        {
+            image: "pixverse_t2i_ori_559217bf-0df3-46ad-acc5-fda4d0d6273c.webp",
+            title: "Movie Platform (Front)",
+            desc: "منصة أفلام – لايف.",
+            link: "https://api-movies-kappa.vercel.app/"
+        }
+    ],
+
+    contact: {
+        email: "khaledelabyed0@gmail.com",
+        whatsapp: "https://wa.me/201026471782",
+        linkedin: "https://www.linkedin.com/in/khaled-elabyed-904b83257/",
+        github: "https://github.com/khaled-Elabyed"
+    }
+};
+
+populatePage(configData);
+
+function populatePage(data) {
+    document.documentElement.style.setProperty('--primary-color', data.colors.primary);
+    document.documentElement.style.setProperty('--secondary-color', data.colors.secondary);
+
+    document.getElementById('hero-name').textContent = data.name;
+    document.getElementById('hero-title').textContent = data.title;
+    document.getElementById('hero-bio').textContent = data.bio;
+
+    const servicesGrid = document.getElementById('services-grid');
+    servicesGrid.innerHTML = '';
+    data.services.forEach(service => {
+        servicesGrid.innerHTML += `
+            <div class="service-card">
+                <div class="service-icon"><i class="fas ${service.icon}"></i></div>
+                <h3>${service.title}</h3>
+                <p>${service.desc}</p>
+            </div>`;
+    });
+
+    const portfolioGrid = document.getElementById('portfolio-grid');
+    portfolioGrid.innerHTML = '';
+    data.portfolio.forEach(project => {
+        portfolioGrid.innerHTML += `
+            <a href="${project.link}" target="_blank" class="portfolio-item">
+                <img src="${project.image}" alt="${project.title}">
+                <div class="portfolio-overlay"><h3>${project.title}</h3></div>
+            </a>`;
+    });
+
+    document.getElementById('about-text').textContent = data.bio;
+
+    const skillsContainer = document.getElementById('skills-container');
+    skillsContainer.innerHTML = '';
+    data.skills.forEach(skill => {
+        skillsContainer.innerHTML += `<span class="skill-tag">${skill}</span>`;
+    });
+
+    const contactLinks = document.getElementById('contact-links');
+    contactLinks.innerHTML = `
+        <a href="mailto:${data.contact.email}" class="contact-link"><i class="fa fa-envelope"></i> ${data.contact.email}</a>
+        <a href="${data.contact.whatsapp}" target="_blank" class="contact-link"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+        <a href="${data.contact.linkedin}" target="_blank" class="contact-link"><i class="fa-brands fa-linkedin"></i> لينكدإن</a>
+        <a href="${data.contact.github}" target="_blank" class="contact-link"><i class="fa-brands fa-github"></i> GitHub</a>
+    `;
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
